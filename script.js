@@ -44,7 +44,10 @@ document.addEventListener("DOMContentLoaded", () => {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // 7. Initialize Lucide icons
+  // 7. Cursor spotlight & electric click spark
+  setupCursorEffects();
+
+  // 8. Initialize Lucide icons
   refreshIcons();
 });
 
@@ -271,6 +274,71 @@ function observeRevealElements(elements) {
     }
     revealObserver.observe(el);
   });
+}
+
+function setupCursorEffects() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  if (reducedMotion || !finePointer) return;
+
+  const spotlight = document.createElement("div");
+  spotlight.className = "cursor-spotlight";
+  spotlight.setAttribute("aria-hidden", "true");
+  document.body.appendChild(spotlight);
+
+  let rafPending = false;
+  let lastX = -999;
+  let lastY = -999;
+
+  document.addEventListener("pointermove", (event) => {
+    lastX = event.clientX;
+    lastY = event.clientY;
+    if (!spotlight.classList.contains("is-active")) {
+      spotlight.classList.add("is-active");
+    }
+    if (!rafPending) {
+      rafPending = true;
+      window.requestAnimationFrame(() => {
+        spotlight.style.setProperty("--cursor-x", `${lastX}px`);
+        spotlight.style.setProperty("--cursor-y", `${lastY}px`);
+        rafPending = false;
+      });
+    }
+  }, { passive: true });
+
+  document.addEventListener("pointerleave", () => {
+    spotlight.classList.remove("is-active");
+  });
+
+  document.addEventListener("pointerdown", (event) => {
+    spawnElectricBurst(event.clientX, event.clientY);
+  }, { passive: true });
+}
+
+function spawnElectricBurst(x, y) {
+  const burst = document.createElement("div");
+  burst.className = "electric-click-burst";
+  burst.setAttribute("aria-hidden", "true");
+  burst.style.left = `${x}px`;
+  burst.style.top = `${y}px`;
+
+  const angleOffset = Math.floor(Math.random() * 45);
+  burst.innerHTML = `
+    <span class="electric-click-ring"></span>
+    <svg class="electric-click-svg" viewBox="0 0 96 96" style="transform: rotate(${angleOffset}deg)">
+      <path d="M48 44 L44 26 L51 23 L46 6" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M52 48 L69 42 L72 48 L88 43" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M48 52 L53 69 L46 73 L51 89" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M44 48 L27 54 L24 47 L8 52" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M44 44 L31 32 L36 28 L23 16" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M52 52 L65 65 L60 69 L73 81" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  `;
+
+  document.body.appendChild(burst);
+  window.setTimeout(() => {
+    burst.remove();
+  }, 480);
 }
 
 function refreshIcons() {

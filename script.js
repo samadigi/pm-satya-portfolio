@@ -286,65 +286,9 @@ function setupCursorEffects() {
   spotlight.setAttribute("aria-hidden", "true");
   document.body.appendChild(spotlight);
 
-  // Thor Hammer (Mjölnir) custom cursor
-  const swordEl = document.createElement("div");
-  swordEl.className = "sword-cursor";
-  swordEl.setAttribute("aria-hidden", "true");
-  swordEl.innerHTML = `
-    <div class="sword-cursor-inner">
-      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
-        <!-- Electric Aura Highlight -->
-        <defs>
-          <linearGradient id="mjolnirHead" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#E2E8F0"/>
-            <stop offset="50%" stop-color="#94A3B8"/>
-            <stop offset="100%" stop-color="#475569"/>
-          </linearGradient>
-        </defs>
-        <!-- Hammer Head (angled with top-left strike corner near pointer) -->
-        <g transform="rotate(-32 16 16)">
-          <!-- Head Bevel -->
-          <rect x="6" y="4" width="20" height="12" rx="2.5" fill="url(#mjolnirHead)" stroke="#38BDF8" stroke-width="1.2"/>
-          <line x1="9" y1="4.5" x2="23" y2="4.5" stroke="#F8FAFC" stroke-width="1" opacity="0.85"/>
-          <!-- Norse/Electric Rune Accent -->
-          <path d="M13 8 L16 10 L13 12 M19 8 L16 10 L19 12" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Handle -->
-          <rect x="14.2" y="16" width="3.6" height="13" rx="1" fill="#78350F" stroke="#451A03" stroke-width="0.8"/>
-          <line x1="14.5" y1="19" x2="17.5" y2="19" stroke="#B45309" stroke-width="1"/>
-          <line x1="14.5" y1="22" x2="17.5" y2="22" stroke="#B45309" stroke-width="1"/>
-          <line x1="14.5" y1="25" x2="17.5" y2="25" stroke="#B45309" stroke-width="1"/>
-          <!-- Pommel & Leather Loop -->
-          <rect x="13.5" y="29" width="5" height="2.6" rx="1" fill="#94A3B8" stroke="#38BDF8" stroke-width="0.7"/>
-          <path d="M15 31.6 Q16 34.5 17.5 31.6" fill="none" stroke="#92400E" stroke-width="1.3" stroke-linecap="round"/>
-        </g>
-      </svg>
-    </div>
-  `;
-  document.body.appendChild(swordEl);
-
-  // Optional toggle so recruiters can switch back to standard cursor if desired
-  let swordEnabled = window.localStorage.getItem("pm_satya_sword_cursor") !== "off";
-  const toggleBtn = document.createElement("button");
-  toggleBtn.type = "button";
-  toggleBtn.className = "cursor-mode-toggle";
-  const syncCursorMode = () => {
-    document.body.classList.toggle("has-sword-cursor", swordEnabled);
-    swordEl.hidden = !swordEnabled;
-    toggleBtn.textContent = swordEnabled ? "Kursor: Mjölnir" : "Kursor: Normal";
-    toggleBtn.setAttribute("aria-pressed", String(swordEnabled));
-  };
-  toggleBtn.addEventListener("click", () => {
-    swordEnabled = !swordEnabled;
-    window.localStorage.setItem("pm_satya_sword_cursor", swordEnabled ? "on" : "off");
-    syncCursorMode();
-  });
-  document.body.appendChild(toggleBtn);
-  syncCursorMode();
-
   let rafPending = false;
   let lastX = -999;
   let lastY = -999;
-  let lastTrailTime = 0;
 
   document.addEventListener("pointermove", (event) => {
     lastX = event.clientX;
@@ -352,29 +296,11 @@ function setupCursorEffects() {
     if (!spotlight.classList.contains("is-active")) {
       spotlight.classList.add("is-active");
     }
-    if (swordEnabled && !swordEl.classList.contains("is-visible")) {
-      swordEl.classList.add("is-visible");
-    }
-
-    const interactiveTarget = event.target instanceof Element
-      ? event.target.closest("a, button, [role='tab'], .project-card, .video-card")
-      : null;
-    swordEl.classList.toggle("is-hover", Boolean(interactiveTarget));
-
-    const now = performance.now();
-    if (swordEnabled && now - lastTrailTime > 38) {
-      lastTrailTime = now;
-      spawnPixelTrail(lastX + 10, lastY + 10);
-    }
-
     if (!rafPending) {
       rafPending = true;
       window.requestAnimationFrame(() => {
         spotlight.style.setProperty("--cursor-x", `${lastX}px`);
         spotlight.style.setProperty("--cursor-y", `${lastY}px`);
-        if (swordEnabled) {
-          swordEl.style.transform = `translate3d(${lastX - 3}px, ${lastY - 3}px, 0)`;
-        }
         rafPending = false;
       });
     }
@@ -382,54 +308,11 @@ function setupCursorEffects() {
 
   document.addEventListener("pointerleave", () => {
     spotlight.classList.remove("is-active");
-    swordEl.classList.remove("is-visible");
   });
 
   document.addEventListener("pointerdown", (event) => {
     spawnElectricBurst(event.clientX, event.clientY);
-    if (swordEnabled) {
-      swordEl.classList.remove("is-swing");
-      void swordEl.offsetWidth;
-      swordEl.classList.add("is-swing");
-      spawnPixelShards(event.clientX, event.clientY);
-    }
   }, { passive: true });
-}
-
-function spawnPixelTrail(x, y) {
-  const colors = ["#7DD3FC", "#38BDF8", "#60A5FA", "#E0F2FE"];
-  const dot = document.createElement("span");
-  dot.className = "pixel-trail-dot";
-  dot.setAttribute("aria-hidden", "true");
-  dot.style.left = `${x + (Math.random() * 8 - 4)}px`;
-  dot.style.top = `${y + (Math.random() * 8 - 4)}px`;
-  dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-  document.body.appendChild(dot);
-  window.setTimeout(() => dot.remove(), 520);
-}
-
-function spawnPixelShards(x, y) {
-  const colors = ["#E0F2FE", "#7DD3FC", "#38BDF8", "#60A5FA"];
-  const vectors = [
-    [-26, -24],
-    [28, -20],
-    [-30, 18],
-    [26, 26],
-    [0, -34],
-    [34, 4]
-  ];
-  vectors.forEach(([tx, ty]) => {
-    const shard = document.createElement("span");
-    shard.className = "pixel-click-shard";
-    shard.setAttribute("aria-hidden", "true");
-    shard.style.left = `${x}px`;
-    shard.style.top = `${y}px`;
-    shard.style.setProperty("--tx", `${tx}px`);
-    shard.style.setProperty("--ty", `${ty}px`);
-    shard.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-    document.body.appendChild(shard);
-    window.setTimeout(() => shard.remove(), 500);
-  });
 }
 
 function spawnElectricBurst(x, y) {

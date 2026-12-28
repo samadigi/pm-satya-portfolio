@@ -35,8 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // 4. Back to top button
   setupBackToTop();
 
-  // 5. Scroll reveal animations (respects prefers-reduced-motion)
+  // 5. Scroll reveal & text scramble animations (respects prefers-reduced-motion)
   setupScrollReveal();
+  setupTextScramble();
 
   // 6. Automatic copyright year
   const yearEl = document.getElementById("copyright-year");
@@ -271,6 +272,56 @@ function observeRevealElements(elements) {
     }
     revealObserver.observe(el);
   });
+}
+
+function setupTextScramble() {
+  const targetEl = document.getElementById("hero-scramble-name");
+  if (!targetEl) return;
+
+  const finalText = targetEl.textContent.trim();
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) return;
+
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+  let frameId = null;
+
+  const runScramble = () => {
+    if (frameId) cancelAnimationFrame(frameId);
+    let frame = 0;
+    const totalFrames = 38;
+
+    const tick = () => {
+      const progress = frame / totalFrames;
+      const revealCount = Math.floor(progress * finalText.length);
+
+      let output = "";
+      for (let i = 0; i < finalText.length; i += 1) {
+        const ch = finalText[i];
+        if (ch === " ") {
+          output += " ";
+        } else if (i < revealCount) {
+          output += ch;
+        } else {
+          output += chars[Math.floor(Math.random() * chars.length)];
+        }
+      }
+
+      targetEl.textContent = output;
+      frame += 1;
+
+      if (frame <= totalFrames) {
+        frameId = requestAnimationFrame(tick);
+      } else {
+        targetEl.textContent = finalText;
+        frameId = null;
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+  };
+
+  setTimeout(runScramble, 220);
+  targetEl.addEventListener("mouseenter", runScramble);
 }
 
 function refreshIcons() {

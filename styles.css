@@ -411,6 +411,11 @@ button:disabled,
   max-width: 60ch;
 }
 
+.scramble-name {
+  color: var(--accent-link);
+  font-weight: 700;
+}
+
 .hero-description {
   color: var(--text-secondary);
   font-size: 0.98rem;

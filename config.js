@@ -218,21 +218,19 @@ window.PORTFOLIO_CONFIG = {
       repoUrl: "https://github.com/samadigi/inventory-proku"
     },
     {
-      id: "ecosmart-studio",
+      id: "azzam-kamera",
       number: "12",
       category: "live",
       featured: false,
       badge: "Pilihan GitHub",
-      title: "EcoSmart Studio: Operasional & Kasir",
-      description: "Aplikasi operasional studio dan kasir digital dengan akses Admin, pencatatan harga pokok yang ringkas, cetak nota instan format A4 dan thermal, serta integrasi langsung ke WhatsApp pelanggan.",
-      image: "assets/images/project-ecosmart.jpg",
-      previewLabel: "EcoSmart Studio",
-      previewMeta: "Kasir & Tagihan · Nota A4/Thermal · WhatsApp Langsung",
-      imageAlt: "Pratinjau Portal EcoSmart Studio",
-      tech: ["HTML/JS", "Google Apps Script", "Alur Kasir", "Integrasi WhatsApp"],
-      liveUrl: "https://eco-smart-studio.vercel.app",
+      title: "Azzam Kamera: ERP & Sistem Inventaris Kamera",
+      description: "Aplikasi ERP dan sistem inventaris kamera bekas dengan login khusus tim (Admin & Kasir), pengelolaan stok unit kamera, serta antarmuka operasional yang ringkas.",
+      image: "assets/images/project-azzamkamera.jpg",
+      imageAlt: "Tampilan aplikasi ERP & Sistem Inventaris Azzam Kamera",
+      tech: ["HTML/CSS/JS", "Sistem ERP & Inventaris", "Akses Admin & Kasir", "Vercel"],
+      liveUrl: "https://azzamkamera.vercel.app/",
       liveLabel: "LIHAT PROYEK",
-      repoUrl: "https://github.com/samadigi/EcoSmart-Studio"
+      repoUrl: "https://github.com/samadigi/azzamkamera"
     }
   ],
   videos: [

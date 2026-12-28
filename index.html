@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PM Satya Wira Wicaksana | Portfolio AI Specialist</title>
+  <meta name="description" content="Portfolio profesional PM Satya Wira Wicaksana, AI Specialist & Praktisi Generative AI di Palembang, Indonesia. Berpengalaman dalam Prompt Engineering, pengembangan berbantuan AI, dan edukasi AI melalui SAMA DIGI.">
+  <meta name="author" content="PM Satya Wira Wicaksana">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PM Satya Wira Wicaksana | Portfolio AI Specialist">
+  <meta property="og:description" content="Mengubah Kecerdasan Buatan Menjadi Solusi Nyata. Praktisi Generative AI, Pengajar AI, dan Pengembang Solusi Digital.">
+  <meta property="og:image" content="assets/images/project-samadigi-lms.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PM Satya Wira Wicaksana | AI Specialist">
+  <meta name="twitter:description" content="Portfolio & CV Digital Interaktif PM Satya Wira Wicaksana, AI Specialist.">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Typography: Space Grotesk (Judul) & Manrope (Teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=8">
+
+  <!-- Non-blocking Lucide Icons & Config -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="config.js?v=8" defer></script>
+  <script src="script.js?v=8" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Langsung ke konten utama</a>
+
+  <!-- Navigasi Atas -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Beranda PM Satya Wira Wicaksana">
+        <span class="brand-monogram" aria-hidden="true">PS</span>
+        <span class="brand-text">
+          <span class="brand-name">PM SATYA</span>
+          <span class="brand-role">AI SPECIALIST</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi Utama">
+        <a href="#projects">Proyek</a>
+        <a href="#videos">Video</a>
+        <a href="#about">Tentang</a>
+        <a href="#expertise">Keahlian</a>
+        <a href="#experience">Pengalaman</a>
+        <a href="#education">SAMA DIGI</a>
+        <a href="#workflow">Alur Kerja</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-primary btn-sm">Hubungi Saya</a>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Buka menu navigasi"
+        >
+          <i data-lucide="menu" aria-hidden="true"></i>
+          <span>Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Navigasi Mobile -->
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Navigasi Mobile" hidden>
+      <div class="container mobile-nav-links">
+        <a href="#projects">Proyek &amp; Portfolio</a>
+        <a href="#videos">Portfolio Video</a>
+        <a href="#about">Tentang Saya</a>
+        <a href="#expertise">Teknologi AI &amp; Keahlian</a>
+        <a href="#experience">Pengalaman &amp; Aktivitas</a>
+        <a href="#education">Edukasi AI (SAMA DIGI)</a>
+        <a href="#workflow">Alur Kerja</a>
+        <a href="#contact" class="btn btn-primary">Hubungi Saya</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. BAGIAN HERO -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow-label">
+            <span data-config="title">AI SPECIALIST</span>
+            <span class="sep" aria-hidden="true">|</span>
+            <span data-config="location">PALEMBANG, INDONESIA</span>
+          </p>
+
+          <h1 class="hero-title">Mengubah Kecerdasan Buatan Menjadi Solusi Nyata.</h1>
+
+          <p class="hero-subheadline">
+            Saya <strong>PM Satya Wira Wicaksana</strong>, seorang praktisi dan pengajar AI yang aktif mengeksplorasi Generative AI, Prompt Engineering, pengembangan berbantuan AI, serta solusi digital berbasis kecerdasan buatan.
+          </p>
+
+          <p class="hero-description">
+            Berpengalaman menggunakan berbagai platform AI untuk mengembangkan aplikasi, membangun website, meningkatkan produktivitas, dan berbagi pengetahuan melalui kelas pembelajaran AI.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary">Lihat Karya Saya</a>
+            <a href="#expertise" class="btn btn-secondary">Lihat Keahlian</a>
+            <a href="#contact" class="btn btn-ghost">Hubungi Saya</a>
+            <a href="#" id="cv-download-btn" class="btn btn-ghost" hidden download>
+              <i data-lucide="file-down" aria-hidden="true"></i>
+              <span>Unduh CV (PDF)</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-profile-card" aria-label="Profil Singkat PM Satya Wira Wicaksana">
+          <div class="profile-media-frame" id="profile-media-frame">
+            <div class="profile-placeholder" id="profile-placeholder">
+              <span class="profile-initials" aria-hidden="true">PSW</span>
+              <span class="profile-placeholder-note">Foto Profil Profesional (Konfigurasi via config.js)</span>
+            </div>
+            <img
+              id="profile-photo"
+              src=""
+              alt="Foto profil PM Satya Wira Wicaksana"
+              width="420"
+              height="440"
+              fetchpriority="high"
+              hidden
+            >
+          </div>
+
+          <div class="profile-card-meta">
+            <div class="profile-identity">
+              <h2 class="profile-name" data-config="fullName">PM Satya Wira Wicaksana</h2>
+              <p class="profile-subtitle" data-config="subtitle">
+                Praktisi Generative AI | Pengajar AI | Pengembang Aplikasi AI | Pengembang Solusi Digital
+              </p>
+            </div>
+
+            <dl class="profile-facts">
+              <div class="fact-row">
+                <dt>Pendidikan</dt>
+                <dd>S1 Sistem Informasi, STMIK PalComTech</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Domisili</dt>
+                <dd>Palembang, Indonesia</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Inisiatif Edukasi</dt>
+                <dd>Kelas &amp; LMS AI SAMA DIGI</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. PORTFOLIO & PROYEK UNGGULAN (DIPINDAHKAN KE ATAS) -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="projects-header-row reveal">
+          <div>
+            <p class="section-kicker">PROYEK UNGGULAN &amp; PORTFOLIO WEBSITE</p>
+            <h2 class="section-title">12 Website Terpublikasi</h2>
+            <p class="section-intro">
+              Kombinasi proyek web mandiri, platform edukasi AI, serta website pilihan yang telah dibangun dan dipublikasikan secara langsung.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid" aria-live="polite">
+          <noscript>
+            <p>Aktifkan JavaScript untuk melihat daftar proyek interaktif, atau kunjungi <a href="https://alchemylifegroup.vercel.app/" target="_blank" rel="noopener noreferrer">Alchemy Life Group</a> dan <a href="https://sama-digi-lms.web.app/" target="_blank" rel="noopener noreferrer">SAMA DIGI LMS</a>.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PORTFOLIO VIDEO -->
+    <section class="section videos-section" id="videos">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-kicker">PORTFOLIO VIDEO</p>
+          <h2 class="section-title">Karya Video &amp; Produksi Visual AI</h2>
+          <p class="section-intro">
+            Eksplorasi produksi video dan visual kreatif menggunakan alur kerja berbasis kecerdasan buatan.
+          </p>
+        </header>
+
+        <div class="videos-grid" id="videos-grid">
+          <noscript>
+            <p>Aktifkan JavaScript untuk memutar daftar portfolio video.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TENTANG SAYA -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-lead reveal">
+          <p class="section-kicker">TENTANG SAYA</p>
+          <h2 class="section-title">Bukan Sekadar Memakai AI, Saya Membangun Bersama AI.</h2>
+
+          <ul class="character-list" aria-label="Karakter Profesional">
+            <li><i data-lucide="book-open" aria-hidden="true"></i><span>Pembelajar Berkelanjutan</span></li>
+            <li><i data-lucide="cpu" aria-hidden="true"></i><span>Penggiat AI</span></li>
+            <li><i data-lucide="wrench" aria-hidden="true"></i><span>Pemecah Masalah</span></li>
+            <li><i data-lucide="compass" aria-hidden="true"></i><span>Penjelajah Teknologi</span></li>
+            <li><i data-lucide="users" aria-hidden="true"></i><span>Berbagi Pengetahuan</span></li>
+          </ul>
+        </div>
+
+        <div class="about-narrative reveal">
+          <p>
+            Saya memiliki latar belakang pendidikan <strong>S1 Sistem Informasi di STMIK PalComTech</strong> dan ketertarikan mendalam terhadap perkembangan Artificial Intelligence.
+          </p>
+          <p>
+            Saya aktif menggunakan dan mengeksplorasi berbagai platform AI seperti <strong>ChatGPT</strong>, <strong>Google Gemini</strong>, <strong>Claude</strong>, dan <strong>Google Antigravity</strong>.
+          </p>
+          <p>
+            Saya tidak hanya menggunakan AI untuk menghasilkan teks atau konten, tetapi juga memanfaatkannya dalam proses pengembangan website, aplikasi digital, otomatisasi pekerjaan, dan pemecahan masalah.
+          </p>
+          <p>
+            Selain mengembangkan proyek secara mandiri, saya juga membuka kelas pembelajaran AI melalui <strong>SAMA DIGI</strong> untuk membantu orang lain memahami dan mempraktikkan penggunaan teknologi AI.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TEKNOLOGI AI & KEAHLIAN -->
+    <section class="section expertise-section" id="expertise">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-kicker">TEKNOLOGI AI &amp; KEAHLIAN</p>
+          <h2 class="section-title">Kompetensi Utama &amp; Teknologi yang Dikuasai</h2>
+          <p class="section-intro">
+            Kompetensi dikelompokkan berdasarkan bidang praktik nyata dalam pengembangan solusi berbasis AI dan teknologi web.
+          </p>
+        </header>
+
+        <div class="expertise-grid">
+          <article class="expertise-card expertise-card--wide reveal">
+            <div class="expertise-card-head">
+              <i data-lucide="bot" aria-hidden="true"></i>
+              <h3>Generative AI</h3>
+            </div>
+            <p class="expertise-desc">Pemanfaatan model bahasa dan multimodal terkemuka untuk riset, sintesis informasi, dan akselerasi solusi.</p>
+            <ul class="tag-list">
+              <li>ChatGPT</li>
+              <li>Google Gemini</li>
+              <li>Claude AI</li>
+            </ul>
+          </article>
+
+          <article class="expertise-card expertise-card--wide reveal">
+            <div class="expertise-card-head">
+              <i data-lucide="code-2" aria-hidden="true"></i>
+              <h3>Pengembangan Berbantuan AI</h3>
+            </div>
+            <p class="expertise-desc">Alur kerja rekayasa perangkat lunak berbasis agen AI dari perancangan arsitektur hingga publikasi.</p>
+            <ul class="tag-list">
+              <li>Google Antigravity</li>
+              <li>Alur Kerja Coding AI</li>
+              <li>Pengembangan Aplikasi AI</li>
+              <li>Pengembangan Website Berbasis AI</li>
+            </ul>
+          </article>
+
+          <article class="expertise-card reveal">
+            <div class="expertise-card-head">
+              <i data-lucide="terminal" aria-hidden="true"></i>
+              <h3>Prompt Engineering</h3>
+            </div>
+            <ul class="tag-list">
+              <li>Desain Prompt</li>
+              <li>Optimasi Prompt</li>
+              <li>Rekayasa Konteks</li>
+              <li>Prompting Terstruktur</li>
+              <li>Evaluasi Output AI</li>
+            </ul>
+          </article>
+
+          <article class="expertise-card reveal">
+            <div class="expertise-card-head">
+              <i data-lucide="workflow" aria-hidden="true"></i>
+              <h3>Produktivitas AI</h3>
+            </div>
+            <ul class="tag-list">
+              <li>Pembuatan Konten AI</li>
+              <li>Pemrosesan Dokumen</li>
+              <li>Otomatisasi Alur Kerja</li>
+              <li>Pemecahan Masalah Berbasis AI</li>
+            </ul>
+          </article>
+
+          <article class="expertise-card reveal">
+            <div class="expertise-card-head">
+              <i data-lucide="database" aria-hidden="true"></i>
+              <h3>Teknologi Web</h3>
+            </div>
+            <ul class="tag-list">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Google Apps Script</li>
+              <li>Firebase</li>
+              <li>Supabase</li>
+              <li>Google Sheets</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PENGALAMAN & AKTIVITAS -->
+    <section class="section experience-section" id="experience">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-kicker">PENGALAMAN &amp; AKTIVITAS</p>
+          <h2 class="section-title">Praktik Mandiri &amp; Edukasi AI</h2>
+        </header>
+
+        <div class="timeline-grid">
+          <article class="timeline-card reveal">
+            <div class="timeline-marker">
+              <span class="timeline-index">A</span>
+              <span class="timeline-label">Praktik Mandiri</span>
+            </div>
+            <h3>Praktisi AI Independen</h3>
+            <p class="timeline-subtitle">Eksplorasi, Riset Terapan &amp; Pengembangan Solusi</p>
+            <ul class="timeline-points">
+              <li>Eksplorasi dan penerapan Generative AI untuk kebutuhan digital nyata.</li>
+              <li>Menggunakan berbagai model AI untuk mendukung produktivitas dan pekerjaan digital.</li>
+              <li>Mengembangkan solusi berbasis AI dalam bentuk website dan aplikasi web.</li>
+              <li>Eksperimen prompt engineering dan pengembangan berbantuan AI secara berkelanjutan.</li>
+              <li>Evaluasi hasil dan kapabilitas berbagai platform AI untuk pemilihan teknologi yang tepat.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card reveal">
+            <div class="timeline-marker">
+              <span class="timeline-index">B</span>
+              <span class="timeline-label">Brand: SAMA DIGI</span>
+            </div>
+            <h3>Pengajar AI &amp; Instruktur Kelas</h3>
+            <p class="timeline-subtitle">Inisiatif Pembelajaran SAMA DIGI</p>
+            <ul class="timeline-points">
+              <li>Menyelenggarakan kelas pembelajaran AI secara terstruktur melalui SAMA DIGI.</li>
+              <li>Mengajarkan penggunaan ChatGPT, Google Gemini, Claude, dan Google Antigravity.</li>
+              <li>Membimbing peserta membuat website menggunakan pendekatan pengembangan berbantuan AI.</li>
+              <li>Mengajarkan pengembangan aplikasi dengan database Google Sheets, Firebase, dan Supabase.</li>
+              <li>Menyusun tutorial, catatan teknis, dan materi pembelajaran yang mudah dipraktikkan.</li>
+              <li>Membantu peserta memahami proses pengembangan website dari prompt hingga publikasi.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EDUKASI AI & BERBAGI PENGETAHUAN -->
+    <section class="section education-section" id="education">
+      <div class="container education-panel reveal">
+        <div class="education-content">
+          <p class="section-kicker">EDUKASI AI &amp; BERBAGI PENGETAHUAN</p>
+          <h2 class="section-title">Berbagi Pengetahuan. Memberdayakan Lewat AI.</h2>
+          <p class="education-lead">
+            Saya aktif berbagi pengetahuan dan praktik penerapan teknologi AI melalui <strong>SAMA DIGI</strong> agar lebih banyak orang mampu membangun solusi digital secara mandiri.
+          </p>
+
+          <div class="education-cta-row">
+            <a href="https://sama-digi-lms.web.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <span>KUNJUNGI KELAS SAMA DIGI</span>
+              <i data-lucide="external-link" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.tiktok.com/@samadigi" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span>IKUTI PERJALANAN SAYA</span>
+              <i data-lucide="external-link" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+
+        <ul class="education-pillars" aria-label="Fokus Pembelajaran SAMA DIGI">
+          <li>
+            <i data-lucide="graduation-cap" aria-hidden="true"></i>
+            <span>Pembelajaran AI</span>
+          </li>
+          <li>
+            <i data-lucide="globe" aria-hidden="true"></i>
+            <span>Pembuatan Website dengan AI</span>
+          </li>
+          <li>
+            <i data-lucide="message-square-code" aria-hidden="true"></i>
+            <span>Prompt Engineering</span>
+          </li>
+          <li>
+            <i data-lucide="layers" aria-hidden="true"></i>
+            <span>Eksplorasi Tools AI</span>
+          </li>
+          <li>
+            <i data-lucide="server" aria-hidden="true"></i>
+            <span>Integrasi Database</span>
+          </li>
+          <li>
+            <i data-lucide="play-circle" aria-hidden="true"></i>
+            <span>Tutorial AI Praktis</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 7. ALUR KERJA -->
+    <section class="section workflow-section" id="workflow">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-kicker">ALUR KERJA</p>
+          <h2 class="section-title">Bagaimana Saya Mengubah Ide Menjadi Solusi Terpublikasi</h2>
+        </header>
+
+        <ol class="workflow-grid">
+          <li class="workflow-step reveal">
+            <span class="step-num">01</span>
+            <h3>MEMAHAMI</h3>
+            <p>Memahami kebutuhan dan permasalahan pengguna maupun bisnis secara menyeluruh.</p>
+          </li>
+          <li class="workflow-step reveal">
+            <span class="step-num">02</span>
+            <h3>RISET</h3>
+            <p>Mengeksplorasi tools AI dan menentukan pendekatan teknis terbaik.</p>
+          </li>
+          <li class="workflow-step reveal">
+            <span class="step-num">03</span>
+            <h3>PROMPT ENGINEERING</h3>
+            <p>Menyusun instruksi dan konteks yang presisi untuk mengarahkan output AI.</p>
+          </li>
+          <li class="workflow-step reveal">
+            <span class="step-num">04</span>
+            <h3>PENGEMBANGAN</h3>
+            <p>Mengimplementasikan ide menjadi website, aplikasi, atau solusi digital fungsional.</p>
+          </li>
+          <li class="workflow-step reveal">
+            <span class="step-num">05</span>
+            <h3>UJI COBA &amp; OPTIMASI</h3>
+            <p>Menguji hasil, melakukan debugging, dan meningkatkan kualitas serta responsivitas.</p>
+          </li>
+          <li class="workflow-step reveal">
+            <span class="step-num">06</span>
+            <h3>PUBLIKASI</h3>
+            <p>Mempublikasikan solusi ke produksi agar siap digunakan secara nyata.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 8. KONTAK -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid reveal">
+        <div class="contact-copy">
+          <p class="section-kicker">KONTAK</p>
+          <h2 class="section-title">Mari Bangun Sesuatu yang Bermanfaat.</h2>
+          <p class="contact-desc">
+            Terbuka untuk kesempatan berkarier sebagai AI Specialist, kolaborasi pengembangan teknologi AI, maupun proyek solusi digital.
+          </p>
+
+          <div class="contact-actions">
+            <a href="mailto:langitmahame@gmail.com" class="btn btn-primary">
+              <i data-lucide="mail" aria-hidden="true"></i>
+              <span>KIRIM EMAIL</span>
+            </a>
+            <a href="https://wa.me/6285921654688" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <i data-lucide="message-circle" aria-hidden="true"></i>
+              <span>HUBUNGI VIA WHATSAPP</span>
+            </a>
+            <a href="https://www.tiktok.com/@samadigi" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+              <i data-lucide="video" aria-hidden="true"></i>
+              <span>KUNJUNGI TIKTOK</span>
+            </a>
+          </div>
+        </div>
+
+        <dl class="contact-details-card">
+          <div class="contact-detail-item">
+            <dt><i data-lucide="user" aria-hidden="true"></i><span>Nama</span></dt>
+            <dd>PM Satya Wira Wicaksana</dd>
+          </div>
+          <div class="contact-detail-item">
+            <dt><i data-lucide="mail" aria-hidden="true"></i><span>Email</span></dt>
+            <dd><a href="mailto:langitmahame@gmail.com">langitmahame@gmail.com</a></dd>
+          </div>
+          <div class="contact-detail-item">
+            <dt><i data-lucide="phone" aria-hidden="true"></i><span>WhatsApp</span></dt>
+            <dd><a href="https://wa.me/6285921654688" target="_blank" rel="noopener noreferrer">+62 859-2165-4688 (085921654688)</a></dd>
+          </div>
+          <div class="contact-detail-item">
+            <dt><i data-lucide="map-pin" aria-hidden="true"></i><span>Lokasi</span></dt>
+            <dd>Palembang, Indonesia</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">PM SATYA WIRA WICAKSANA</p>
+        <p class="footer-role">AI SPECIALIST | PRAKTISI GENERATIVE AI</p>
+        <p class="footer-tagline">"Mengeksplorasi AI. Membangun Solusi. Berbagi Pengetahuan."</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://alchemylifegroup.vercel.app/" target="_blank" rel="noopener noreferrer">Alchemy Life Group</a>
+        <a href="https://sama-digi-lms.web.app/" target="_blank" rel="noopener noreferrer">SAMA DIGI LMS</a>
+        <a href="https://github.com/samadigi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.tiktok.com/@samadigi" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="copyright-year">2026</span> PM Satya Wira Wicaksana. Hak cipta dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Tombol Kembali ke Atas -->
+  <button
+    type="button"
+    id="back-to-top"
+    class="back-to-top"
+    aria-label="Kembali ke atas halaman"
+    hidden
+  >
+    <i data-lucide="arrow-up" aria-hidden="true"></i>
+  </button>
+</body>
+</html>

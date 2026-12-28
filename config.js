@@ -95,7 +95,7 @@ window.PORTFOLIO_CONFIG = {
       badge: "Rilis Publik",
       title: "MDH Tour: Umroh & Wisata Religi",
       description: "Aplikasi web travel Umroh dan wisata religi dengan pencarian jadwal paket berdasarkan maskapai, eksplorasi paket, konsultasi gratis via WhatsApp, serta Portal Staf.",
-      image: "assets/images/project-mdh-tour.svg",
+      image: "assets/images/project-mdh-tour.jpg",
       previewLabel: "MDH Tour & Travel",
       previewMeta: "Pencarian Jadwal Paket · Konsultasi WhatsApp · Portal Staf",
       imageAlt: "Pratinjau Website MDH Tour",

@@ -286,45 +286,37 @@ function setupCursorEffects() {
   spotlight.setAttribute("aria-hidden", "true");
   document.body.appendChild(spotlight);
 
-  // Minecraft Diamond Sword custom cursor
+  // Thor Hammer (Mjölnir) custom cursor
   const swordEl = document.createElement("div");
   swordEl.className = "sword-cursor";
   swordEl.setAttribute("aria-hidden", "true");
   swordEl.innerHTML = `
     <div class="sword-cursor-inner">
-      <svg viewBox="0 0 16 16" width="36" height="36" shape-rendering="crispEdges" aria-hidden="true">
-        <!-- Diamond Blade Tip & Edges (tip at top-left 1,1 for accurate click point) -->
-        <rect x="1" y="1" width="2" height="2" fill="#E0F2FE"/>
-        <rect x="3" y="1" width="1" height="1" fill="#38BDF8"/>
-        <rect x="1" y="3" width="1" height="1" fill="#38BDF8"/>
-        <rect x="2" y="2" width="2" height="2" fill="#7DD3FC"/>
-        <rect x="4" y="2" width="1" height="1" fill="#0284C7"/>
-        <rect x="2" y="4" width="1" height="1" fill="#0284C7"/>
-        <rect x="3" y="3" width="2" height="2" fill="#38BDF8"/>
-        <rect x="5" y="3" width="1" height="1" fill="#0369A1"/>
-        <rect x="3" y="5" width="1" height="1" fill="#0369A1"/>
-        <rect x="4" y="4" width="2" height="2" fill="#7DD3FC"/>
-        <rect x="6" y="4" width="1" height="1" fill="#0284C7"/>
-        <rect x="4" y="6" width="1" height="1" fill="#0284C7"/>
-        <rect x="5" y="5" width="2" height="2" fill="#38BDF8"/>
-        <rect x="7" y="5" width="1" height="1" fill="#0369A1"/>
-        <rect x="5" y="7" width="1" height="1" fill="#0369A1"/>
-        <rect x="6" y="6" width="2" height="2" fill="#7DD3FC"/>
-        <rect x="8" y="6" width="1" height="1" fill="#0284C7"/>
-        <rect x="6" y="8" width="1" height="1" fill="#0284C7"/>
-        <rect x="7" y="7" width="2" height="2" fill="#38BDF8"/>
-        <rect x="8" y="8" width="2" height="2" fill="#0EA5E9"/>
-        <!-- Crossguard -->
-        <rect x="6" y="10" width="2" height="2" fill="#0F4C81"/>
-        <rect x="10" y="6" width="2" height="2" fill="#0F4C81"/>
-        <rect x="8" y="9" width="2" height="2" fill="#38BDF8"/>
-        <rect x="9" y="8" width="2" height="2" fill="#38BDF8"/>
-        <rect x="9" y="9" width="2" height="2" fill="#1E3A8A"/>
-        <!-- Handle & Pommel -->
-        <rect x="10" y="10" width="2" height="2" fill="#78350F"/>
-        <rect x="11" y="11" width="2" height="2" fill="#92400E"/>
-        <rect x="12" y="12" width="2" height="2" fill="#451A03"/>
-        <rect x="13" y="13" width="2" height="2" fill="#38BDF8"/>
+      <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true">
+        <!-- Electric Aura Highlight -->
+        <defs>
+          <linearGradient id="mjolnirHead" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E2E8F0"/>
+            <stop offset="50%" stop-color="#94A3B8"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+        </defs>
+        <!-- Hammer Head (angled with top-left strike corner near pointer) -->
+        <g transform="rotate(-32 16 16)">
+          <!-- Head Bevel -->
+          <rect x="6" y="4" width="20" height="12" rx="2.5" fill="url(#mjolnirHead)" stroke="#38BDF8" stroke-width="1.2"/>
+          <line x1="9" y1="4.5" x2="23" y2="4.5" stroke="#F8FAFC" stroke-width="1" opacity="0.85"/>
+          <!-- Norse/Electric Rune Accent -->
+          <path d="M13 8 L16 10 L13 12 M19 8 L16 10 L19 12" fill="none" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Handle -->
+          <rect x="14.2" y="16" width="3.6" height="13" rx="1" fill="#78350F" stroke="#451A03" stroke-width="0.8"/>
+          <line x1="14.5" y1="19" x2="17.5" y2="19" stroke="#B45309" stroke-width="1"/>
+          <line x1="14.5" y1="22" x2="17.5" y2="22" stroke="#B45309" stroke-width="1"/>
+          <line x1="14.5" y1="25" x2="17.5" y2="25" stroke="#B45309" stroke-width="1"/>
+          <!-- Pommel & Leather Loop -->
+          <rect x="13.5" y="29" width="5" height="2.6" rx="1" fill="#94A3B8" stroke="#38BDF8" stroke-width="0.7"/>
+          <path d="M15 31.6 Q16 34.5 17.5 31.6" fill="none" stroke="#92400E" stroke-width="1.3" stroke-linecap="round"/>
+        </g>
       </svg>
     </div>
   `;
@@ -338,7 +330,7 @@ function setupCursorEffects() {
   const syncCursorMode = () => {
     document.body.classList.toggle("has-sword-cursor", swordEnabled);
     swordEl.hidden = !swordEnabled;
-    toggleBtn.textContent = swordEnabled ? "Kursor: Pedang" : "Kursor: Normal";
+    toggleBtn.textContent = swordEnabled ? "Kursor: Mjölnir" : "Kursor: Normal";
     toggleBtn.setAttribute("aria-pressed", String(swordEnabled));
   };
   toggleBtn.addEventListener("click", () => {

@@ -411,9 +411,27 @@ button:disabled,
   max-width: 60ch;
 }
 
-.scramble-name {
-  color: var(--accent-link);
+@keyframes marker-sweep {
+  from {
+    background-size: 0% 88%;
+  }
+  to {
+    background-size: 100% 88%;
+  }
+}
+
+.text-marker {
+  color: #ffffff;
   font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-image: linear-gradient(120deg, rgba(37, 99, 235, 0.85) 0%, rgba(59, 130, 246, 0.78) 100%);
+  background-repeat: no-repeat;
+  background-position: 0 70%;
+  background-size: 0% 88%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  animation: marker-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) 450ms forwards;
 }
 
 .hero-description {
@@ -1354,5 +1372,10 @@ button:disabled,
 
   .hero-profile-card::before {
     animation: none;
+  }
+
+  .text-marker {
+    animation: none;
+    background-size: 100% 88%;
   }
 }

@@ -411,27 +411,33 @@ button:disabled,
   max-width: 60ch;
 }
 
-@keyframes marker-sweep {
-  from {
-    background-size: 0% 88%;
+@keyframes text-shine-sweep {
+  0% {
+    background-position: 120% 0;
   }
-  to {
-    background-size: 100% 88%;
+  100% {
+    background-position: -120% 0;
   }
 }
 
-.text-marker {
-  color: #ffffff;
+.text-shine {
+  display: inline-block;
   font-weight: 700;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background-image: linear-gradient(120deg, rgba(37, 99, 235, 0.85) 0%, rgba(59, 130, 246, 0.78) 100%);
-  background-repeat: no-repeat;
-  background-position: 0 70%;
-  background-size: 0% 88%;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  animation: marker-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) 450ms forwards;
+  background: linear-gradient(
+    110deg,
+    #f4f7fb 0%,
+    #f4f7fb 38%,
+    #60a5fa 46%,
+    #ffffff 50%,
+    #60a5fa 54%,
+    #f4f7fb 62%,
+    #f4f7fb 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-shine-sweep 3.8s ease-in-out infinite;
 }
 
 .hero-description {
@@ -1374,8 +1380,9 @@ button:disabled,
     animation: none;
   }
 
-  .text-marker {
+  .text-shine {
     animation: none;
-    background-size: 100% 88%;
+    background: none;
+    -webkit-text-fill-color: var(--text-primary);
   }
 }

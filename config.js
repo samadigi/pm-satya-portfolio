@@ -14,7 +14,7 @@ window.PORTFOLIO_CONFIG = {
       degree: "S1 Sistem Informasi",
       institution: "STMIK PalComTech"
     },
-    profilePhotoUrl: "assets/images/profile-satya.jpg",
+    profilePhotoUrl: "assets/images/profile-satya.jpg?v=11",
     /**
      * Isi cvPdfUrl dengan lokasi file PDF CV Anda (contoh: "assets/cv-pm-satya.pdf")
      * untuk menampilkan tombol "Unduh CV (PDF)" di bagian Hero secara otomatis.

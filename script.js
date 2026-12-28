@@ -286,9 +286,73 @@ function setupCursorEffects() {
   spotlight.setAttribute("aria-hidden", "true");
   document.body.appendChild(spotlight);
 
+  // Minecraft Diamond Sword custom cursor
+  const swordEl = document.createElement("div");
+  swordEl.className = "sword-cursor";
+  swordEl.setAttribute("aria-hidden", "true");
+  swordEl.innerHTML = `
+    <div class="sword-cursor-inner">
+      <svg viewBox="0 0 16 16" width="36" height="36" shape-rendering="crispEdges" aria-hidden="true">
+        <!-- Diamond Blade Tip & Edges (tip at top-left 1,1 for accurate click point) -->
+        <rect x="1" y="1" width="2" height="2" fill="#E0F2FE"/>
+        <rect x="3" y="1" width="1" height="1" fill="#38BDF8"/>
+        <rect x="1" y="3" width="1" height="1" fill="#38BDF8"/>
+        <rect x="2" y="2" width="2" height="2" fill="#7DD3FC"/>
+        <rect x="4" y="2" width="1" height="1" fill="#0284C7"/>
+        <rect x="2" y="4" width="1" height="1" fill="#0284C7"/>
+        <rect x="3" y="3" width="2" height="2" fill="#38BDF8"/>
+        <rect x="5" y="3" width="1" height="1" fill="#0369A1"/>
+        <rect x="3" y="5" width="1" height="1" fill="#0369A1"/>
+        <rect x="4" y="4" width="2" height="2" fill="#7DD3FC"/>
+        <rect x="6" y="4" width="1" height="1" fill="#0284C7"/>
+        <rect x="4" y="6" width="1" height="1" fill="#0284C7"/>
+        <rect x="5" y="5" width="2" height="2" fill="#38BDF8"/>
+        <rect x="7" y="5" width="1" height="1" fill="#0369A1"/>
+        <rect x="5" y="7" width="1" height="1" fill="#0369A1"/>
+        <rect x="6" y="6" width="2" height="2" fill="#7DD3FC"/>
+        <rect x="8" y="6" width="1" height="1" fill="#0284C7"/>
+        <rect x="6" y="8" width="1" height="1" fill="#0284C7"/>
+        <rect x="7" y="7" width="2" height="2" fill="#38BDF8"/>
+        <rect x="8" y="8" width="2" height="2" fill="#0EA5E9"/>
+        <!-- Crossguard -->
+        <rect x="6" y="10" width="2" height="2" fill="#0F4C81"/>
+        <rect x="10" y="6" width="2" height="2" fill="#0F4C81"/>
+        <rect x="8" y="9" width="2" height="2" fill="#38BDF8"/>
+        <rect x="9" y="8" width="2" height="2" fill="#38BDF8"/>
+        <rect x="9" y="9" width="2" height="2" fill="#1E3A8A"/>
+        <!-- Handle & Pommel -->
+        <rect x="10" y="10" width="2" height="2" fill="#78350F"/>
+        <rect x="11" y="11" width="2" height="2" fill="#92400E"/>
+        <rect x="12" y="12" width="2" height="2" fill="#451A03"/>
+        <rect x="13" y="13" width="2" height="2" fill="#38BDF8"/>
+      </svg>
+    </div>
+  `;
+  document.body.appendChild(swordEl);
+
+  // Optional toggle so recruiters can switch back to standard cursor if desired
+  let swordEnabled = window.localStorage.getItem("pm_satya_sword_cursor") !== "off";
+  const toggleBtn = document.createElement("button");
+  toggleBtn.type = "button";
+  toggleBtn.className = "cursor-mode-toggle";
+  const syncCursorMode = () => {
+    document.body.classList.toggle("has-sword-cursor", swordEnabled);
+    swordEl.hidden = !swordEnabled;
+    toggleBtn.textContent = swordEnabled ? "Kursor: Pedang" : "Kursor: Normal";
+    toggleBtn.setAttribute("aria-pressed", String(swordEnabled));
+  };
+  toggleBtn.addEventListener("click", () => {
+    swordEnabled = !swordEnabled;
+    window.localStorage.setItem("pm_satya_sword_cursor", swordEnabled ? "on" : "off");
+    syncCursorMode();
+  });
+  document.body.appendChild(toggleBtn);
+  syncCursorMode();
+
   let rafPending = false;
   let lastX = -999;
   let lastY = -999;
+  let lastTrailTime = 0;
 
   document.addEventListener("pointermove", (event) => {
     lastX = event.clientX;
@@ -296,11 +360,29 @@ function setupCursorEffects() {
     if (!spotlight.classList.contains("is-active")) {
       spotlight.classList.add("is-active");
     }
+    if (swordEnabled && !swordEl.classList.contains("is-visible")) {
+      swordEl.classList.add("is-visible");
+    }
+
+    const interactiveTarget = event.target instanceof Element
+      ? event.target.closest("a, button, [role='tab'], .project-card, .video-card")
+      : null;
+    swordEl.classList.toggle("is-hover", Boolean(interactiveTarget));
+
+    const now = performance.now();
+    if (swordEnabled && now - lastTrailTime > 38) {
+      lastTrailTime = now;
+      spawnPixelTrail(lastX + 10, lastY + 10);
+    }
+
     if (!rafPending) {
       rafPending = true;
       window.requestAnimationFrame(() => {
         spotlight.style.setProperty("--cursor-x", `${lastX}px`);
         spotlight.style.setProperty("--cursor-y", `${lastY}px`);
+        if (swordEnabled) {
+          swordEl.style.transform = `translate3d(${lastX - 3}px, ${lastY - 3}px, 0)`;
+        }
         rafPending = false;
       });
     }
@@ -308,11 +390,54 @@ function setupCursorEffects() {
 
   document.addEventListener("pointerleave", () => {
     spotlight.classList.remove("is-active");
+    swordEl.classList.remove("is-visible");
   });
 
   document.addEventListener("pointerdown", (event) => {
     spawnElectricBurst(event.clientX, event.clientY);
+    if (swordEnabled) {
+      swordEl.classList.remove("is-swing");
+      void swordEl.offsetWidth;
+      swordEl.classList.add("is-swing");
+      spawnPixelShards(event.clientX, event.clientY);
+    }
   }, { passive: true });
+}
+
+function spawnPixelTrail(x, y) {
+  const colors = ["#7DD3FC", "#38BDF8", "#60A5FA", "#E0F2FE"];
+  const dot = document.createElement("span");
+  dot.className = "pixel-trail-dot";
+  dot.setAttribute("aria-hidden", "true");
+  dot.style.left = `${x + (Math.random() * 8 - 4)}px`;
+  dot.style.top = `${y + (Math.random() * 8 - 4)}px`;
+  dot.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+  document.body.appendChild(dot);
+  window.setTimeout(() => dot.remove(), 520);
+}
+
+function spawnPixelShards(x, y) {
+  const colors = ["#E0F2FE", "#7DD3FC", "#38BDF8", "#60A5FA"];
+  const vectors = [
+    [-26, -24],
+    [28, -20],
+    [-30, 18],
+    [26, 26],
+    [0, -34],
+    [34, 4]
+  ];
+  vectors.forEach(([tx, ty]) => {
+    const shard = document.createElement("span");
+    shard.className = "pixel-click-shard";
+    shard.setAttribute("aria-hidden", "true");
+    shard.style.left = `${x}px`;
+    shard.style.top = `${y}px`;
+    shard.style.setProperty("--tx", `${tx}px`);
+    shard.style.setProperty("--ty", `${ty}px`);
+    shard.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    document.body.appendChild(shard);
+    window.setTimeout(() => shard.remove(), 500);
+  });
 }
 
 function spawnElectricBurst(x, y) {

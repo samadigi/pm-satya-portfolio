@@ -448,34 +448,46 @@ function setupCursorEffects() {
   });
 
   document.addEventListener("pointerdown", (event) => {
-    spawnElectricBurst(event.clientX, event.clientY);
+    spawnNeuralClickBurst(event.clientX, event.clientY);
   }, { passive: true });
 }
 
-function spawnElectricBurst(x, y) {
+function spawnNeuralClickBurst(x, y) {
   const burst = document.createElement("div");
-  burst.className = "electric-click-burst";
+  burst.className = "neural-click-burst";
   burst.setAttribute("aria-hidden", "true");
   burst.style.left = `${x}px`;
   burst.style.top = `${y}px`;
 
-  const angleOffset = Math.floor(Math.random() * 45);
+  const angleOffset = Math.floor(Math.random() * 60);
   burst.innerHTML = `
-    <span class="electric-click-ring"></span>
-    <svg class="electric-click-svg" viewBox="0 0 96 96" style="transform: rotate(${angleOffset}deg)">
-      <path d="M48 44 L44 26 L51 23 L46 6" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M52 48 L69 42 L72 48 L88 43" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M48 52 L53 69 L46 73 L51 89" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M44 48 L27 54 L24 47 L8 52" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M44 44 L31 32 L36 28 L23 16" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M52 52 L65 65 L60 69 L73 81" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <span class="neural-click-ring"></span>
+    <svg class="neural-click-svg" viewBox="0 0 112 112" style="transform: rotate(${angleOffset}deg)">
+      <!-- Neural connection lines -->
+      <g stroke="#60A5FA" stroke-width="1.25" stroke-opacity="0.75">
+        <line x1="56" y1="56" x2="56" y2="14"/>
+        <line x1="56" y1="56" x2="92" y2="32"/>
+        <line x1="56" y1="56" x2="90" y2="78"/>
+        <line x1="56" y1="56" x2="56" y2="98"/>
+        <line x1="56" y1="56" x2="22" y2="78"/>
+        <line x1="56" y1="56" x2="20" y2="32"/>
+        <polygon points="56,14 92,32 90,78 56,98 22,78 20,32" fill="none" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.55"/>
+      </g>
+      <!-- Neural nodes -->
+      <circle cx="56" cy="56" r="3" fill="#FFFFFF"/>
+      <circle cx="56" cy="14" r="2.6" fill="#93C5FD"/>
+      <circle cx="92" cy="32" r="2.4" fill="#38BDF8"/>
+      <circle cx="90" cy="78" r="2.6" fill="#93C5FD"/>
+      <circle cx="56" cy="98" r="2.4" fill="#38BDF8"/>
+      <circle cx="22" cy="78" r="2.6" fill="#93C5FD"/>
+      <circle cx="20" cy="32" r="2.4" fill="#38BDF8"/>
     </svg>
   `;
 
   document.body.appendChild(burst);
   window.setTimeout(() => {
     burst.remove();
-  }, 480);
+  }, 540);
 }
 
 function refreshIcons() {

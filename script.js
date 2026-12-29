@@ -44,7 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // 7. Cursor spotlight & electric click spark
+  // 7. Interactive Neural Network background & cursor spotlight
+  setupNeuralBackground();
   setupCursorEffects();
 
   // 8. Initialize Lucide icons
@@ -274,6 +275,142 @@ function observeRevealElements(elements) {
     }
     revealObserver.observe(el);
   });
+}
+
+function setupNeuralBackground() {
+  const canvas = document.getElementById("neural-bg");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion) return;
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let nodes = [];
+  let rafId = null;
+
+  const pointer = { x: -9999, y: -9999, active: false };
+  const connectDistance = 145;
+  const pointerDistance = 195;
+
+  const createNodes = () => {
+    const targetCount = width < 680 ? 28 : width < 1024 ? 42 : 58;
+    nodes = Array.from({ length: targetCount }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      radius: Math.random() * 1.4 + 1.3
+    }));
+  };
+
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    createNodes();
+  };
+
+  const drawFrame = () => {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < nodes.length; i += 1) {
+      const n = nodes[i];
+      n.x += n.vx;
+      n.y += n.vy;
+
+      if (n.x < 0 || n.x > width) n.vx *= -1;
+      if (n.y < 0 || n.y > height) n.vy *= -1;
+
+      n.x = Math.max(0, Math.min(width, n.x));
+      n.y = Math.max(0, Math.min(height, n.y));
+
+      // Connections between nearby nodes
+      for (let j = i + 1; j < nodes.length; j += 1) {
+        const m = nodes[j];
+        const dx = n.x - m.x;
+        const dy = n.y - m.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < connectDistance) {
+          const alpha = (1 - dist / connectDistance) * 0.28;
+          ctx.strokeStyle = `rgba(96, 165, 250, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(m.x, m.y);
+          ctx.stroke();
+        }
+      }
+
+      // Interactive connection to pointer
+      if (pointer.active) {
+        const dx = pointer.x - n.x;
+        const dy = pointer.y - n.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < pointerDistance) {
+          const alpha = (1 - dist / pointerDistance) * 0.55;
+          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.15;
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+      }
+
+      // Draw node point
+      ctx.fillStyle = "rgba(147, 197, 253, 0.72)";
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    rafId = window.requestAnimationFrame(drawFrame);
+  };
+
+  window.addEventListener("resize", resize, { passive: true });
+  document.addEventListener("pointermove", (event) => {
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    pointer.active = true;
+  }, { passive: true });
+  document.addEventListener("pointerleave", () => {
+    pointer.active = false;
+  });
+  document.addEventListener("pointerdown", (event) => {
+    const cx = event.clientX;
+    const cy = event.clientY;
+    nodes.forEach((n) => {
+      const dx = n.x - cx;
+      const dy = n.y - cy;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 0 && dist < 170) {
+        const force = (1 - dist / 170) * 1.8;
+        n.vx = Math.max(-1.6, Math.min(1.6, n.vx + (dx / dist) * force));
+        n.vy = Math.max(-1.6, Math.min(1.6, n.vy + (dy / dist) * force));
+      }
+    });
+  }, { passive: true });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden && rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!document.hidden && rafId === null) {
+      rafId = window.requestAnimationFrame(drawFrame);
+    }
+  });
+
+  resize();
+  rafId = window.requestAnimationFrame(drawFrame);
 }
 
 function setupCursorEffects() {
